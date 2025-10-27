@@ -1,0 +1,329 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║          CANADA SFC MACROECONOMIC MODEL - GETTING STARTED            ║
+║                                                                       ║
+║                    Using the Bimets R Package                        ║
+║               with Statistics Canada Data Integration                ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+Welcome! This package provides a complete implementation of a Stock-Flow
+Consistent (SFC) macroeconomic model for the Canadian economy.
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                           QUICK START GUIDE                           │
+└───────────────────────────────────────────────────────────────────────┘
+
+STEP 1: Choose Your Path
+═════════════════════════
+
+  Option A: Quick Test (Beginner-Friendly)
+  ─────────────────────────────────────────
+  → Open R or RStudio
+  → Run: source("canada_sfc_simple_example.R")
+  → Follow interactive prompts
+  → No internet connection required
+  → Uses synthetic data for demonstration
+
+  Option B: Full Model (Real Data)
+  ─────────────────────────────────
+  → Ensure internet connection
+  → Install packages (see STEP 2)
+  → Run: source("canada_sfc_model.R")
+  → Execute: results <- run_canada_sfc_model()
+  → Retrieves data from Statistics Canada
+  → Runs complete estimation and simulation
+
+STEP 2: Install Required Packages
+══════════════════════════════════
+
+In R, run this command:
+
+  install.packages(c("bimets", "cansim", "dplyr", "tidyr", "zoo", "ggplot2"))
+
+This installs all necessary dependencies.
+
+STEP 3: Read the Documentation
+═══════════════════════════════
+
+Start with these files in order:
+
+  1. INDEX.md           → Navigation guide to all documentation
+  2. README.md          → Project overview and features
+  3. FILE_SUMMARY.txt   → Detailed file descriptions
+  4. QUICK_REFERENCE.md → Command reference guide
+
+For deep technical details:
+
+  5. SFC_MODEL_DOCUMENTATION.md  → Complete theoretical documentation
+  6. MODEL_STRUCTURE_DIAGRAM.md  → Visual model diagrams
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                              FILE OVERVIEW                            │
+└───────────────────────────────────────────────────────────────────────┘
+
+CODE FILES:
+  📄 canada_sfc_model.R              Main model with real data (18 KB)
+  📄 canada_sfc_simple_example.R     Simple example with synthetic data (12 KB)
+
+DOCUMENTATION:
+  📘 INDEX.md                        Documentation navigation (8 KB)
+  📘 README.md                       Project introduction (8 KB)
+  📘 FILE_SUMMARY.txt                Complete file summary (6 KB)
+  📘 QUICK_REFERENCE.md              Quick command guide (6 KB)
+  📘 SFC_MODEL_DOCUMENTATION.md      Technical documentation (11 KB)
+  📘 MODEL_STRUCTURE_DIAGRAM.md      Visual diagrams (27 KB)
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                          WHAT THIS MODEL DOES                         │
+└───────────────────────────────────────────────────────────────────────┘
+
+✓ Downloads real economic data from Statistics Canada
+✓ Estimates behavioral equations econometrically
+✓ Simulates the Canadian macroeconomy
+✓ Analyzes fiscal policy scenarios
+✓ Calculates economic multipliers
+✓ Generates visualizations and reports
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                            MODEL FEATURES                             │
+└───────────────────────────────────────────────────────────────────────┘
+
+▸ EQUATIONS: 10 equations (5 behavioral + 5 identities)
+▸ VARIABLES: GDP, Consumption, Investment, Government, Exports, Imports
+▸ TIME PERIOD: 2000 Q1 to 2024 Q4 (quarterly data)
+▸ DATA SOURCE: Statistics Canada official tables
+▸ FRAMEWORK: Godley-Lavoie SFC modeling approach
+▸ ESTIMATION: Ordinary Least Squares (OLS)
+▸ SIMULATION: Dynamic multi-period simulation
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                          TYPICAL WORKFLOW                             │
+└───────────────────────────────────────────────────────────────────────┘
+
+1. Install packages                    [See STEP 2 above]
+2. Load model script                   [source("canada_sfc_model.R")]
+3. Run data collection                 [Automatic via Statistics Canada]
+4. Estimate behavioral equations       [Automatic via OLS]
+5. Simulate the economy                [Dynamic forward simulation]
+6. Analyze policy scenarios            [Built-in functions]
+7. Export results                      [Plots and data files]
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                         EXAMPLE COMMANDS                              │
+└───────────────────────────────────────────────────────────────────────┘
+
+# Run the full model
+source("canada_sfc_model.R")
+results <- run_canada_sfc_model()
+
+# Run policy scenarios
+scenarios <- run_policy_scenarios(results$model, results$data)
+
+# Export results
+coef_summary <- export_results_summary(results$model)
+
+# Visualize results
+plot_results(results$model, results$data)
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                            OUTPUT FILES                               │
+└───────────────────────────────────────────────────────────────────────┘
+
+When you run the model, it generates:
+
+  📊 canada_sfc_model.RData          Complete model object
+  📈 canada_sfc_gdp_fit.pdf          Actual vs simulated GDP plot
+  📈 canada_sfc_components.pdf       GDP components time series
+  📋 coefficient_estimates.csv       Estimated coefficients table
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                          USE CASES                                    │
+└───────────────────────────────────────────────────────────────────────┘
+
+RESEARCH:
+  ▸ Test economic theories
+  ▸ Analyze Canadian economy
+  ▸ Baseline for extended models
+
+TEACHING:
+  ▸ Demonstrate SFC modeling
+  ▸ Show econometric estimation
+  ▸ Illustrate policy analysis
+
+POLICY ANALYSIS:
+  ▸ Evaluate fiscal policy changes
+  ▸ Calculate multiplier effects
+  ▸ Simulate economic scenarios
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                          NEED HELP?                                   │
+└───────────────────────────────────────────────────────────────────────┘
+
+For questions about:
+  • Installation        → README.md § Prerequisites
+  • Running the model   → QUICK_REFERENCE.md
+  • Understanding SFC   → SFC_MODEL_DOCUMENTATION.md
+  • Model structure     → MODEL_STRUCTURE_DIAGRAM.md
+  • Navigation          → INDEX.md
+
+For Bimets package help:
+  • Documentation: ?ESTIMATE, ?SIMULATE in R
+  • CRAN: https://cran.r-project.org/package=bimets
+
+For Statistics Canada data:
+  • Portal: https://www.statcan.gc.ca/
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                       RECOMMENDED FIRST STEPS                         │
+└───────────────────────────────────────────────────────────────────────┘
+
+  1. ✓ Read this file (you're doing it!)
+  2. ☐ Read INDEX.md for navigation
+  3. ☐ Read README.md for overview
+  4. ☐ Install R packages
+  5. ☐ Run canada_sfc_simple_example.R
+  6. ☐ Review the output
+  7. ☐ Read SFC_MODEL_DOCUMENTATION.md
+  8. ☐ Run canada_sfc_model.R with real data
+  9. ☐ Experiment with policy scenarios
+ 10. ☐ Customize for your needs
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                           KEY FEATURES                                │
+└───────────────────────────────────────────────────────────────────────┘
+
+✓ Stock-Flow Consistent Framework    ✓ Econometric Estimation
+✓ Real Statistics Canada Data        ✓ Policy Scenario Analysis
+✓ Dynamic Simulation                 ✓ Comprehensive Documentation
+✓ Visualization Tools                ✓ Easy to Customize
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                        THEORETICAL FOUNDATION                         │
+└───────────────────────────────────────────────────────────────────────┘
+
+Based on:
+  ▸ Godley & Lavoie (2007) - Monetary Economics
+  ▸ Post-Keynesian macroeconomic theory
+  ▸ National accounting principles
+  ▸ Flow of funds analysis
+
+This ensures:
+  ▸ All flows have sources and uses
+  ▸ All stocks have well-defined changes
+  ▸ Internal consistency in accounts
+  ▸ Realistic economic relationships
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                            VERSION INFO                               │
+└───────────────────────────────────────────────────────────────────────┘
+
+Version: 1.0
+Release Date: October 2025
+Language: R
+Dependencies: bimets, cansim, dplyr, tidyr, zoo, ggplot2
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                      READY TO GET STARTED?                            │
+└───────────────────────────────────────────────────────────────────────┘
+
+▶ For a quick test:
+  Open R and run: source("canada_sfc_simple_example.R")
+
+▶ For the full model:
+  1. Install packages (see STEP 2 above)
+  2. Open R and run: source("canada_sfc_model.R")
+  3. Execute: results <- run_canada_sfc_model()
+
+▶ For documentation:
+  Open INDEX.md for a complete navigation guide
+
+═══════════════════════════════════════════════════════════════════════
+
+                          HAPPY MODELING! 🎉
+
+═══════════════════════════════════════════════════════════════════════
+
+Questions? Check INDEX.md for navigation or README.md for an overview.
+
+This model is provided for educational and research purposes.
+Feel free to modify and extend it for your needs!
+
+═══════════════════════════════════════════════════════════════════════
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                    🆕 JUPYTER NOTEBOOKS INCLUDED!                     │
+└───────────────────────────────────────────────────────────────────────┘
+
+NEW: Interactive Jupyter Notebooks for R!
+
+📓 Canada_SFC_Model.ipynb          Complete interactive model (40+ cells)
+   - Full implementation with Statistics Canada data
+   - Step-by-step execution
+   - Inline visualizations
+   - Policy scenario analysis
+   - Exercises and extensions
+
+📘 Canada_SFC_Tutorial.ipynb       Beginner-friendly tutorial (20+ cells)
+   - Uses synthetic data (no internet needed)
+   - Guided learning experience
+   - Simple explanations
+   - Hands-on exercises
+   - Perfect for teaching
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                       HOW TO USE THE NOTEBOOKS                        │
+└───────────────────────────────────────────────────────────────────────┘
+
+OPTION 1: JupyterLab or Jupyter Notebook
+─────────────────────────────────────────
+1. Install Jupyter: pip install jupyterlab
+2. Install R kernel: install.packages('IRkernel')
+3. Register kernel: IRkernel::installspec()
+4. Launch: jupyter lab
+5. Open: Canada_SFC_Model.ipynb or Canada_SFC_Tutorial.ipynb
+
+OPTION 2: RStudio (with Notebook Support)
+──────────────────────────────────────────
+1. Open RStudio
+2. Install: install.packages('rmarkdown')
+3. Open the .ipynb file
+4. Run cells interactively
+
+OPTION 3: Google Colab (Cloud-based)
+─────────────────────────────────────
+1. Go to https://colab.research.google.com/
+2. Upload the notebook
+3. Change runtime to R
+4. Run cells
+
+OPTION 4: VS Code
+─────────────────
+1. Install VS Code
+2. Install "R Extension" and "Jupyter Extension"
+3. Open the notebook
+4. Select R kernel
+
+┌───────────────────────────────────────────────────────────────────────┐
+│                    WHICH NOTEBOOK SHOULD I USE?                       │
+└───────────────────────────────────────────────────────────────────────┘
+
+START HERE: Canada_SFC_Tutorial.ipynb
+  ✓ Perfect for beginners
+  ✓ No internet required
+  ✓ Synthetic data
+  ✓ 15-20 minutes
+  ✓ Simple explanations
+
+THEN TRY: Canada_SFC_Model.ipynb
+  ✓ For intermediate users
+  ✓ Requires internet (for Stats Canada data)
+  ✓ Real Canadian data
+  ✓ 30-45 minutes
+  ✓ Complete implementation
+
+═══════════════════════════════════════════════════════════════════════
+
+Updated: October 2025 - Now with Jupyter Notebooks!
+
+═══════════════════════════════════════════════════════════════════════
